@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handbags for Women - Luxury Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        .top-banner {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .top-banner span {
+            color: #f5d76e;
+            font-weight: 600;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover {
+            color: #8b6f47;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8b6f47;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #1a1a1a;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            background: #8b6f47;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+            position: relative;
+            top: -10px;
+            margin-left: -8px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .breadcrumb {
+            margin: 20px 0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #8b6f47;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .page-description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            max-width: 900px;
+            font-size: 15px;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .filter-left {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-btn, .sort-select {
+            padding: 12px 24px;
+            background: white;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #1a1a1a;
+        }
+
+        .filter-btn:hover, .sort-select:hover {
+            border-color: #8b6f47;
+            background: #fafafa;
+        }
+
+        .sort-select {
+            padding-right: 40px;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: #8b6f47;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #1a1a1a;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-badge.new {
+            background: #2d7a3e;
+        }
+
+        .product-badge.sale {
+            background: #c9302c;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .wishlist-btn:hover {
+            background: #8b6f47;
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #8b6f47;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            line-height: 1.4;
+            min-height: 48px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .price-current {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .price-original {
+            font-size: 15px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .price-discount {
+            font-size: 12px;
+            color: #c9302c;
+            font-weight: 600;
+            background: #ffe8e8;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .add-to-cart:hover {
+            background: #8b6f47;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 111, 71, 0.3);
+        }
+
+        .add-to-cart:active {
+            transform: translateY(0);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 60px 0;
+        }
+
+        .page-btn {
+            padding: 12px 18px;
+            background: white;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            color: #1a1a1a;
+        }
+
+        .page-btn:hover {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        .page-btn.active {
+            background: #8b6f47;
+            color: white;
+            border-color: #8b6f47;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 30px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 25px;
+            color: #f5d76e;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: #f5d76e;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            background: #8b6f47;
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background: #2c2c2c;
+            color: white;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            padding: 12px 24px;
+            background: #8b6f47;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #a08558;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 20px;
+            }
+
+            .product-image {
+                height: 220px;
+                font-size: 60px;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .filter-left {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .filter-btn, .sort-select {
+                width: 100%;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.05s; }
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.15s; }
+        .product-card:nth-child(4) { animation-delay: 0.2s; }
+        .product-card:nth-child(5) { animation-delay: 0.25s; }
+        .product-card:nth-child(6) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        🚚 Free Shipping On All Orders! | Enjoy GST Benefit Savings - <span>Shop Now</span>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">LUXE BAGS</div>
+            <nav>
+                <a href="#new">New Arrivals</a>
+                <a href="#bestsellers">Best Sellers</a>
+                <a href="#bags">Handbags</a>
+                <a href="#totes">Totes</a>
+                <a href="#slings">Sling Bags</a>
+                <a href="#clutches">Clutches</a>
+                <a href="#sale">Sale</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="handleSearch()">🔍</button>
+                <button class="icon-btn" onclick="handleAccount()">👤</button>
+                <button class="icon-btn" onclick="handleCart()">🛒<span class="cart-count">0</span></button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="#">Home</a> / <span>Handbags for Women</span>
+        </div>
+
+        <div class="page-header">
+            <h1 class="page-title">Handbags for Women</h1>
+            <p class="page-description">
+                Looking for a stylish yet practical handbag? Our collection features high-quality, ethically sourced materials with ample space for essentials while maintaining a neat, modern silhouette. Perfect for everyday errands or special events, each piece supports your busy lifestyle with tasteful, functional design.
+            </p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-left">
+                <button class="filter-btn" onclick="toggleFilters()">🎯 Filters</button>
+                <span style="color: #999; font-size: 14px;">767 items</span>
+            </div>
+            <select class="sort-select" onchange="handleSort(this.value)">
+                <option value="">Sort by</option>
+                <option value="featured">Featured</option>
+                <option value="best">Best Selling</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="newest">Date: New to Old</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="pagination">
+            <button class="page-btn" onclick="changePage('prev')">← Previous</button>
+            <button class="page-btn active" onclick="changePage(1)">1</button>
+            <button class="page-btn" onclick="changePage(2)">2</button>
+            <button class="page-btn" onclick="changePage(3)">3</button>
+            <button class="page-btn" onclick="changePage(4)">...</button>
+            <button class="page-btn" onclick="changePage(16)">16</button>
+            <button class="page-btn" onclick="changePage('next')">Next →</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Your destination for premium handbags, crafted with the finest materials and timeless designs. Quality meets elegance in every piece.</p>
+                <div class="social-icons">
+                    <div class="social-icon">📘</div>
+                    <div class="social-icon">📷</div>
+                    <div class="social-icon">🐦</div>
+                    <div class="social-icon">📺</div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive offers and new arrivals!</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxe Bags. All rights reserved. Crafted with passion for quality and style.</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Brown Erin Contrast Stitch Handheld", category: "Handbag", price: 2758, originalPrice: 6895, badge: "SALE", img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&q=80", discount: 60 },
+            { id: 2, name: "Beige & Tan Two-Tone Work Tote", category: "Tote", price: 4199, originalPrice: 10495, badge: "SALE", img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80", discount: 60 },
+            { id: 3, name: "Black Harmony Chain Shoulder Bag", category: "Shoulder Bag", price: 2799, originalPrice: 6995, badge: "SALE", img: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&q=80", discount: 60 },
+            { id: 4, name: "Brown Patchwork Suedette Shoulder", category: "Shoulder Bag", price: 5317, originalPrice: 7595, badge: "NEW", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80", discount: 30 },
+            { id: 5, name: "Chocolate Brown Woven Shoulder", category: "Shoulder Bag", price: 4546, originalPrice: 6495, badge: "NEW", img: "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=500&q=80", discount: 30 },
+            { id: 6, name: "Snake Print Curved Handheld", category: "Handbag", price: 3777, originalPrice: 5395, badge: "NEW", img: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=80", discount: 30 },
+            { id: 7, name: "Chocolate Drawstring Shoulder Bag", category: "Shoulder Bag", price: 2354, originalPrice: 6195, badge: "SALE", img: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=500&q=80", discount: 62 },
+            { id: 8, name: "Orange Mini Woven Leather Handbag", category: "Handbag", price: 1936, originalPrice: 5095, badge: "SALE", img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500&q=80", discount: 62 },
+            { id: 9, name: "Gold Large Metallic Raffia Shopper", category: "Shopper", price: 2620, originalPrice: 6895, badge: "SALE", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80", discount: 62 },
+            { id: 10, name: "Navy Blue Daisy Leather Tote Bag", category: "Tote", price: 2658, originalPrice: 6995, badge: "SALE", img: "https://images.unsplash.com/photo-1590739225017-e513879d8e26?w=500&q=80", discount: 62 },
+            { id: 11, name: "Black Faux Leather Shoulder Bag", category: "Shoulder Bag", price: 2999, originalPrice: 7895, badge: "SALE", img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80", discount: 62 },
+            { id: 12, name: "Brown Metal Twist-Lock Tote", category: "Tote", price: 3358, originalPrice: 8395, badge: "SALE", img: "https://images.unsplash.com/photo-1623040546071-e257622c2224?w=500&q=80", discount: 60 },
+            { id: 13, name: "Red Bamboo Handheld", category: "Handbag", price: 3917, originalPrice: 5595, badge: "NEW", img: "https://images.unsplash.com/photo-1564422171965-62e4d1e6e0d7?w=500&q=80", discount: 30 },
+            { id: 14, name: "Tan Bucket Shoulder Bag", category: "Shoulder Bag", price: 3038, originalPrice: 7595, badge: "SALE", img: "https://images.unsplash.com/photo-1591561954555-607968c989ab?w=500&q=80", discount: 60 },
+            { id: 15, name: "Leopard Print Roxanne Shoulder", category: "Shoulder Bag", price: 1958, originalPrice: 5595, badge: "SALE", img: "https://images.unsplash.com/photo-1563904092230-7ec217b65fe2?w=500&q=80", discount: 65 },
+            { id: 16, name: "Maroon Faux Croc Bucket Bag", category: "Bucket Bag", price: 3847, originalPrice: 5495, badge: "NEW", img: "https://images.unsplash.com/photo-1564422174532-969ae3cdbc29?w=500&q=80", discount: 30 },
+            { id: 17, name: "Black Patent Heart Handheld Sling", category: "Sling", price: 4757, originalPrice: 6795, badge: "NEW", img: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&q=80", discount: 30 },
+            { id: 18, name: "Cream Soft Scoop Handheld", category: "Handbag", price: 2399, originalPrice: 5995, badge: "SALE", img: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=500&q=80", discount: 60 }
+        ];
+
+        let cartCount = 0;
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                  <div class="product-image">
+    <img src="${product.img}" alt="${product.name}">
+
+    <div class="product-badge ${product.badge.toLowerCase()}">
+        ${product.badge}
+    </div>
+
+    <button class="wishlist-btn">🤍</button>
+</div>
+
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">
+                            <span class="price-current">₹${product.price.toLocaleString()}</span>
+                            <span class="price-original">₹${product.originalPrice.toLocaleString()}</span>
+                            <span class="price-discount">${product.discount}% OFF</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            const product = products.find(p => p.id === productId);
+            showNotification(`✅ ${product.name} added to cart!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: #2d7a3e;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 600;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        function handleSearch() {
+            alert('🔍 Search functionality - Coming soon!');
+        }
+
+        function handleAccount() {
+            alert('👤 Account page - Coming soon!');
+        }
+
+        function handleCart() {
+            if (cartCount === 0) {
+                alert('🛒 Your cart is empty!');
+            } else {
+                alert(`🛒 You have ${cartCount} item(s) in your cart!`);
+            }
+        }
+
+        function toggleMobileMenu() {
+            alert('📱 Mobile menu - Coming soon!');
+        }
+
+        function toggleFilters() {
+            alert('🎯 Filter options:\n\n• Product Type\n• Occasion\n• Colors\n• Price Range\n• Material');
+        }
+
+        function handleSort(value) {
+            if (value) {
+                showNotification(`Sorting by: ${value}`);
+            }
+        }
+
+        function changePage(page) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showNotification(`Navigating to page ${page}...`);
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>

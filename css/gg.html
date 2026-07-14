@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Navrang Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-color: #0f172a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            color: white;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #facc15;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Navigation Gallery Dropdown */
+        .nav-gallery {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-gallery-select {
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding-right: 20px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .nav-gallery-select:hover {
+            color: #facc15;
+        }
+
+        .nav-gallery::after {
+            content: "\f107";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            color: white;
+            pointer-events: none;
+        }
+
+        .nav-gallery:hover::after {
+            color: #facc15;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 6rem 0;
+            text-align: center;
+            color: white;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1f4fa3;
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary-white {
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #2563eb;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary-white {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary-white:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-overlay {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #facc15;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #facc15;
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-registrations {
+            margin-top: 1.5rem;
+        }
+
+        .footer-registrations p {
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #facc15;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>NAVRANG ENTERPRISES</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="nav-gallery">
+                        <select id="gallerySelect" class="nav-gallery-select">
+                            <option value="all">Gallery</option>
+                            <option value="solar">Solar Power</option>
+                            <option value="telecom">Telecom & IT</option>
+                            <option value="electrical">Electrical</option>
+                            <option value="civil">Civil & Structural</option>
+                            <option value="interior">Interior Design</option>
+                        </select>
+                    </li>
+                    <li><a href="contact.html" class="btn-contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Project Gallery</h1>
+            <p>Explore our completed projects across various sectors</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Projects in Pictures</h2>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                
+                <!-- Solar Projects -->
+                <div class="gallery-item" data-category="solar">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Solar Project">
+                    <div class="gallery-overlay">
+                        <h4>Ground Mounted Solar Plant</h4>
+                        <p>50MW Solar Installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=800&q=80" alt="Rooftop Solar">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar Installation</h4>
+                        <p>Commercial Building</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80" alt="Solar Carport">
+                    <div class="gallery-overlay">
+                        <h4>Solar Carport Structure</h4>
+                        <p>Parking with Solar Panels</p>
+                    </div>
+                </div>
+
+                <!-- Telecom Projects -->
+                <div class="gallery-item" data-category="telecom">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80" alt="Data Center">
+                    <div class="gallery-overlay">
+                        <h4>Data Center Infrastructure</h4>
+                        <p>Complete IT Setup</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Telecom Tower">
+                    <div class="gallery-overlay">
+                        <h4>Telecom Tower Installation</h4>
+                        <p>4G/5G Network Setup</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=800&q=80" alt="Network Setup">
+                    <div class="gallery-overlay">
+                        <h4>Network Infrastructure</h4>
+                        <p>Enterprise Connectivity</p>
+                    </div>
+                </div>
+
+                <!-- Electrical Work -->
+                <div class="gallery-item" data-category="electrical">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="Transformer">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Installation</h4>
+                        <p>Power Distribution</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>HT/LT Panel Setup</h4>
+                        <p>Electrical Control Panels</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&q=80" alt="DG Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Set Installation</h4>
+                        <p>Backup Power Systems</p>
+                    </div>
+                </div>
+
+                <!-- Civil & Structural -->
+                <div class="gallery-item" data-category="civil">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Construction">
+                    <div class="gallery-overlay">
+                        <h4>Civil Construction</h4>
+                        <p>Foundation & Structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="civil">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Structural Work">
+                    <div class="gallery-overlay">
+                        <h4>Structural Engineering</h4>
+                        <p>Building Framework</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="civil">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Site Work">
+                    <div class="gallery-overlay">
+                        <h4>Site Development</h4>
+                        <p>Ground Preparation</p>
+                    </div>
+                </div>
+
+                <!-- Interior Design -->
+                <div class="gallery-item" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Office Interior">
+                    <div class="gallery-overlay">
+                        <h4>Corporate Office Interior</h4>
+                        <p>Modern Workspace Design</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80" alt="Bank Interior">
+                    <div class="gallery-overlay">
+                        <h4>Banking Interior</h4>
+                        <p>ATM & Branch Setup</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Reception Design">
+                    <div class="gallery-overlay">
+                        <h4>Reception Area Design</h4>
+                        <p>Welcome Space</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Project?</h2>
+                <p>Get in touch with our expert team for customized infrastructure solutions</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn-primary">Get Started</a>
+                    <a href="tel:+919619384228" class="btn-secondary-white">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-overlay"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>NAVRANG ENTERPRISES</h3>
+                    <p>Leading provider of Solar Power, Telecom & IT Infrastructure solutions across India.</p>
+                    <div class="footer-registrations">
+                        <p><strong>GST:</strong> 27AADPA1686R1ZB</p>
+                        <p><strong>PAN:</strong> AADPA1686R</p>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallary.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#solar">Solar Power</a></li>
+                        <li><a href="services.html#telecom">Telecom & IT</a></li>
+                        <li><a href="services.html#civil">Civil & Structural</a></li>
+                        <li><a href="services.html#interior">Interior Design</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Shop No.145, 2nd Lane</li>
+                        <li>Survey No.308, SK Mandal</li>
+                        <li>LBS Marg, Kurla (W)</li>
+                        <li>Mumbai - 400070</li>
+                        <li><a href="tel:02226509916">022-2650 9916</a></li>
+                        <li><a href="tel:+919619384228">+91 96193 84228</a></li>
+                        <li><a href="mailto:info@navrangenterprises.net">info@navrangenterprises.net</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Navrang Enterprises. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery filtering via navigation select dropdown
+        const gallerySelect = document.getElementById('gallerySelect');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        gallerySelect.addEventListener('change', function() {
+            const filter = this.value;
+
+            galleryItems.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

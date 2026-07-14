@@ -1,0 +1,327 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us - Navrang Enterprises</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        <link rel="stylesheet" href="css/style.css">
+        <style>.left-col{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    }
+
+    .card{
+    background:aliceblue;
+    border-radius:10px;
+    padding:18px 20px;
+    border:1px solid var(--border);
+    margin-top: 35px;
+    }
+
+    .card h3{
+    font-size:18px;
+    margin-bottom:12px;
+    }
+
+    .card h4{
+    font-size:15px;
+    margin:12px 0 8px;
+    color:var(--blue);
+    }
+
+    .card p{
+    font-size:14px;
+    color:var(--muted);
+    margin:4px 0;
+    }
+
+    .card p strong{
+    color:var(--text);
+    }
+    
+
+    </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <h2>NAVRANG ENTERPRISES</h2>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="gallary.html">Gallery</a></li>
+                        <li><a href="contact.html" class="btn-contact active">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header -->
+        <!-- <section class="page-header contact-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Get in touch with Navrang Enterprises</p>
+        </div>
+    </section> -->
+
+    <h1 style="
+        font-size: 3rem;
+        font-weight: 800;
+        color: #2563eb;
+        text-align: center;
+        margin-bottom: 1rem;
+        margin-top: 50px;
+    ">
+        Contact Us
+    </h1>
+
+    <p style="
+        font-size: 1.2rem;
+        color: #2563eb;
+        text-align: center;
+        opacity: 0.9;
+    ">
+        Get in touch with Navrang Enterprises
+    </p>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper" >
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+91 XXXXX XXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Interest *</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Select a service</option>
+                                    <option value="solar">Solar Power Solutions</option>
+                                    <option value="telecom">Telecom & IT Infrastructure</option>
+                                    <option value="civil">Civil & Structural</option>
+                                    <option value="interior">Interior Design</option>
+                                    <option value="other">Other Services</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Project Details *</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project requirements..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">Submit Inquiry</button>
+                        </form>
+                        <div id="formMessage" class="form-message"></div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <!-- <div class="contact-info-wrapper" >
+                        <h2>Contact Information</h2>
+                        
+                        <div class="contact-info-section">
+                            <h3>Head Office</h3>
+                            <div class="info-item">
+                                <strong>Address:</strong>
+                                <p>Shop No.145, 2nd Lane, Survey No.308<br>
+                                SK Mandal, LBS Marg, Kurla (W)<br>
+                                Mumbai - 400070, Maharashtra, India</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Phone:</strong>
+                                <p><a href="tel:02226509916">022-2650 9916</a></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Mobile:</strong>
+                                <p><a href="tel:+919619384228">+91 96193 84228</a></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong>
+                                <p><a href="mailto:info@navrangenterprises.net">info@navrangenterprises.net</a><br>
+                                <a href="mailto:navrangenterprises@gmail.com">navrangenterprises@gmail.com</a></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Website:</strong>
+                                <p><a href="http://navrangenterprises.net" target="_blank">navrangenterprises.net</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-section">
+                            <h3>Manufacturing Plant</h3>
+                            <div class="info-item">
+                                <strong>Address:</strong>
+                                <p>Shop No.4, Vasai Phata, N.H.3, Valuj<br>
+                                Vasai (East), Thane, Maharashtra</p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Contact Person:</strong>
+                                <p>Sadique<br>
+                                <a href="tel:+919324483661">+91 93244 83661</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-section">
+                            <h3>Key Contacts</h3>
+                            <div class="info-item">
+                                <strong>Marketing & Sales:</strong>
+                                <p>Amjad Ali - <a href="tel:+918169034882">+91 81690 34882</a></p>
+                            </div>
+                            <div class="info-item">
+                                <strong>Projects:</strong>
+                                <p>Ashraf Ali - <a href="tel:+919323671481">+91 93236 71481</a><br>
+                                Mehaboob Ali - <a href="tel:+918652002351">+91 86520 02351</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <div class="left-col">
+
+        <div class="card">
+        <h3>Company Information</h3>
+
+        <h4><i class="fa-solid fa-building"></i> Head Office</h4>
+        <p><strong>Company:</strong> Navrang Enterprises</p>
+        <p><strong>Address:</strong> Shop No.145, 2nd lane, Survey no.308, SK Mandal, LBS Marg, Kurla (W)</p>
+        <p><strong>City:</strong> Mumbai - 400070</p>
+        <p><strong>Mobile:</strong> 9619384228</p>
+        <p><strong>Email:</strong> info@navrangenterprises.net</p>
+        <p><strong>Alt Email:</strong> navrangenterprises@gmail.com</p>
+        <p><strong>Website:</strong> navrangenterprises.net</p>
+        </div>
+
+        <div class="card">
+        <h4><i class="fa-solid fa-industry"></i> Factory and Manufacturing Plant</h4>
+        <p><strong>Address:</strong> SHOP NO.4, Vasai phata, N.H.3, Valiv, Vasai (East), Thane</p>
+        <p><strong>Contact:</strong> Sadique</p>
+        <p><strong>Mobile:</strong> 93244 83661</p>
+        </div>
+
+        <div class="card">
+        <h4><i class="fa-solid fa-user"></i> Contact Persons</h4>
+        <p><strong>Marketing & Sales:</strong> Amjad Ali – 8169034882</p>
+        <p><strong>Projects:</strong> Ashraf Ali – 9323671481</p>
+        <p><strong>General:</strong> Mehabob Ali – 8652002351</p>
+        </div>
+    </div>
+    </div>
+        <!-- Map Section -->
+        <section class="map-section">
+            <!-- <div class="container"> -->
+                <h2>Find Us Here</h2>
+
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.490133954076!2d72.87802487469674!3d19.082073252428474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8fce8f72faf%3A0x82ef4902be35d0bb!2sKurla%20West%2C%20Mumbai%20-%20400070!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <!-- <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Need Immediate Assistance?</h2>
+                    <p>Our team is ready to help with your infrastructure requirements</p>
+                    <div class="cta-buttons">
+                        <a href="tel:+919619384228" class="btn-primary">Call Now</a>
+                        <a href="mailto:info@navrangenterprises.net" class="btn-secondary-white">Send Email</a>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-overlay"></div>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>NAVRANG ENTERPRISES</h3>
+                        <p>Leading provider of Solar Power, Telecom & IT Infrastructure solutions across India.</p>
+                        <div class="footer-registrations">
+                            <p><strong>GST:</strong> 27AADPA1686R1ZB</p>
+                            <p><strong>PAN:</strong> AADPA1686R</p>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="gallary.html">Gallery</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="services.html#solar">Solar Power</a></li>
+                            <li><a href="services.html#telecom">Telecom & IT</a></li>
+                            <li><a href="services.html#civil">Civil & Structural</a></li>
+                            <li><a href="services.html#interior">Interior Design</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact Info</h4>
+                        <ul>
+                            <li>Shop No.145, 2nd Lane</li>
+                            <li>Survey No.308, SK Mandal</li>
+                            <li>LBS Marg, Kurla (W)</li>
+                            <li>Mumbai - 400070</li>
+                            <li><a href="tel:02226509916">022-2650 9916</a></li>
+                            <li><a href="tel:+919619384228">+91 96193 84228</a></li>
+                            <li><a href="mailto:info@navrangenterprises.net">info@navrangenterprises.net</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Navrang Enterprises. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/script.js"></script>
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 1000,
+                once: true
+            });
+        </script>
+    </body>
+    </html>

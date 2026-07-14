@@ -1,0 +1,148 @@
+ /* Style the list */
+ul.breadcrumb {
+    padding: 2px 0 !important;
+    list-style: none;
+    margin: 0px !important;
+    background-color: #fff !important;
+    border-radius: 0px !important;
+}
+
+/* Display list items side by side */
+ul.breadcrumb li {
+  display: inline;
+  font-size: 14px;
+  color:  #9d9d9d;
+}
+
+/* Add a slash symbol (/) /\00a0 before/behind each list item */
+ul.breadcrumb li+li:before {
+  padding: 8px;
+  color:  #333;
+  content: ">";
+}
+
+/* Add a color to all links inside the list */
+ul.breadcrumb li a {
+  color: #333;
+  text-decoration: none;
+}
+
+/* Add a color on mouse-over */
+ul.breadcrumb li a:hover {
+  color: #fb7645;
+  text-decoration: underline;
+}
+
+
+.myslick-dots
+{
+    position: absolute;
+    bottom: -25px;
+
+    display: block;
+
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+
+    /* text-align: center; */
+}
+.myslick-dots li
+{
+    position: relative;
+
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    padding: 0;
+
+    cursor: pointer;
+	    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+.my-slick .myslick-dots li
+{
+    position: relative;
+
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    padding: 0;
+
+    cursor: pointer;
+	    border-radius: 50%;
+    border: 2px solid #1b3060;
+}
+.myslick-dots li button
+{
+    font-size: 0;
+    line-height: 0;
+
+    display: none;
+
+    width: 10px;
+    height: 10px;
+    padding: 5px;
+
+    cursor: pointer;
+
+    /* color: transparent; */
+    border: 2px solid;
+    outline: none;
+    background: transparent;
+	border-radius:50%;
+	
+}
+.myslick-dots li button:hover,
+.myslick-dots li button:focus
+{
+    outline: none;
+}
+.myslick-dots li button:hover:before,
+.slick-dots li button:focus:before
+{
+    opacity: 1;
+}
+.myslick-dots li button:before
+{
+    font-family: 'slick';
+    font-size: 24px;
+    line-height: 20px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 20px;
+    height: 20px;
+    content: '';
+    text-align: center;
+    opacity: 1;
+    color: yellow;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.myslick-dots li.slick-active button:before
+{
+  
+	background-color:#f5c425;
+}
+.my-slick .myslick-dots
+{
+	bottom:-60px;
+}
+.my-slick .myslick-dots li.slick-active
+{
+  
+	background-color:#1b3060;
+}
+.myslick-dots li.slick-active 
+{
+	background-color:#f5c425;
+}

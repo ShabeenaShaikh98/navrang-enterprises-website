@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gallery - Navrang Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-color: #0f172a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+           background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            color: white;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #facc15;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Navigation Gallery Dropdown */
+     .nav-gallery {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* select style */
+.nav-gallery-select {
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    padding-right: 14px;   /* arrow ke liye space */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* hover color */
+.nav-gallery-select:hover {
+    color: #facc15;
+}
+
+/* FONT AWESOME ARROW */
+.nav-gallery::after {
+    content: "\f107";               /* fa-chevron-down */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+
+    position: absolute;
+    right: -2px;                    /* space kam/zyaada yahin control */
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 0.75rem;
+    color: white;
+    pointer-events: none;
+}
+
+/* hover arrow color */
+.nav-gallery:hover::afte    r {
+    color: #facc15;
+}
+
+
+        /* Page Header */
+        .page-header {
+            /* background: linear-gradient(
+    180deg
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.3) 60%,
+    rgba(0, 0, 0, 0.1) 100%
+); */
+
+            background: linear-gradient(rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 6rem 0;
+            text-align: center;
+            color: white;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color:  #1f4fa3;;
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Grid - 3 columns */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 1;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+        }
+
+        .gallery-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .lightbox-prev {
+            left: -70px;
+        }
+
+        .lightbox-next {
+            right: -70px;
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            color: white;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .lightbox-nav {
+                display: none;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>NAVRANG ENTERPRISES</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li class="nav-gallery">
+    <select id="gallerySelect" class="nav-gallery-select">
+        <option value="all">Gallery</option>
+        <option value="solar">Solar Power</option>
+        <option value="telecom">Telecom & IT</option>
+        <option value="electrical">Electrical</option>
+        <option value="manufacturing">Manufacturing</option>
+    </select>
+</li>
+
+                    <li><a href="contact.html" class="btn-contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Project Gallery</h1>
+            <p>Explore our completed projects across various sectors</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <!-- <span class="section-tag">Our Work</span> -->
+                <h2 class="section-title">Projects in Pictures</h2>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Solar Projects -->
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/groud1.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground2.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground3.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground4.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground5.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground6.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground7.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/ground8.PNG" alt="Ground Base Solar" data-title="Ground Base Solar Plant">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof1.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof2.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof3.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof4.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof5.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof6.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof7.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/roof8.PNG" alt="Rooftop Solar" data-title="Rooftop Solar Installation">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/car1.PNG" alt="Carport Solar" data-title="Solar Carport Project">
+                    <div class="gallery-overlay">
+                        <h4>Carport Solar</h4>
+                        <p>Dual purpose structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/car2.PNG" alt="Carport Solar" data-title="Solar Carport Project">
+                    <div class="gallery-overlay">
+                        <h4>Carport Solar</h4>
+                        <p>Dual purpose structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/car3.PNG" alt="Carport Solar" data-title="Solar Carport Project">
+                    <div class="gallery-overlay">
+                        <h4>Carport Solar</h4>
+                        <p>Dual purpose structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/car4.PNG" alt="Carport Solar" data-title="Solar Carport Project">
+                    <div class="gallery-overlay">
+                        <h4>Carport Solar</h4>
+                        <p>Dual purpose structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/super1.PNG" alt="Super Structure" data-title="Super Structure Solar">
+                    <div class="gallery-overlay">
+                        <h4>Super Structure Solar</h4>
+                        <p>Advanced mounting system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/super2.PNG" alt="Super Structure" data-title="Super Structure Solar">
+                    <div class="gallery-overlay">
+                        <h4>Super Structure Solar</h4>
+                        <p>Advanced mounting system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/super3.PNG" alt="Super Structure" data-title="Super Structure Solar">
+                    <div class="gallery-overlay">
+                        <h4>Super Structure Solar</h4>
+                        <p>Advanced mounting system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/transforma1.PNG" alt="Transformer Project" data-title="Transformer Projects">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Projects</h4>
+                        <p>Power distribution</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/transforma2.PNG" alt="Transformer Project" data-title="Transformer Projects">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Projects</h4>
+                        <p>Power distribution</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="solar">
+                    <span class="gallery-category">Solar</span>
+                    <img src="img/transforma4.PNG" alt="Transformer Project" data-title="Transformer Projects">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Projects</h4>
+                        <p>Power distribution</p>
+                    </div>
+                </div>
+
+                <!-- Telecom Projects -->
+                <div class="gallery-item" data-category="telecom">
+                    <span class="gallery-category">Telecom</span>
+                    <img src="img/data1.PNG" alt="Data Center" data-title="Data Center Infrastructure">
+                    <div class="gallery-overlay">
+                        <h4>Data Center</h4>
+                        <p>Complete infrastructure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <span class="gallery-category">Telecom</span>
+                    <img src="img/data2.PNG" alt="Data Center" data-title="Data Center Infrastructure">
+                    <div class="gallery-overlay">
+                        <h4>Data Center</h4>
+                        <p>Complete infrastructure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <span class="gallery-category">Telecom</span>
+                    <img src="img/data3.PNG" alt="Data Center" data-title="Data Center Infrastructure">
+                    <div class="gallery-overlay">
+                        <h4>Data Center</h4>
+                        <p>Complete infrastructure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <span class="gallery-category">Telecom</span>
+                    <img src="img/data4.PNG" alt="Data Center" data-title="Data Center Infrastructure">
+                    <div class="gallery-overlay">
+                        <h4>Data Center</h4>
+                        <p>Complete infrastructure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="telecom">
+                    <span class="gallery-category">Telecom</span>
+                    <img src="img/telecom_tower.jpg" alt="Telecom Tower" data-title="Telecom Tower Installation">
+                    <div class="gallery-overlay">
+                        <h4>Telecom Tower</h4>
+                        <p>Tower erection project</p>
+                    </div>
+                </div>
+
+                <!-- Electrical Projects -->
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/genrator1.PNG" alt="DG Installation" data-title="Diesel Generator Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Installation</h4>
+                        <p>Power backup system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/genrator2.PNG" alt="DG Installation" data-title="Diesel Generator Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Installation</h4>
+                        <p>Power backup system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/genrator3.PNG" alt="DG Installation" data-title="Diesel Generator Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Installation</h4>
+                        <p>Power backup system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/genrator4.PNG" alt="DG Installation" data-title="Diesel Generator Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Installation</h4>
+                        <p>Power backup system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/transformer.jpg" alt="Transformer" data-title="Transformer Setup">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Setup</h4>
+                        <p>Power distribution</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="electrical">
+                    <span class="gallery-category">Electrical</span>
+                    <img src="img/transforma3.PNG" alt="Electrical Work" data-title="Electrical Installation">
+                    <div class="gallery-overlay">
+                        <h4>Electrical Work</h4>
+                        <p>HT/LT panel installation</p>
+                    </div>
+                </div>
+
+                <!-- Manufacturing -->
+                <div class="gallery-item" data-category="manufacturing">
+                    <span class="gallery-category">Manufacturing</span>
+                    <img src="img/electrical1.PNG" alt="Panel Manufacturing" data-title="Electrical Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="manufacturing">
+                    <span class="gallery-category">Manufacturing</span>
+                    <img src="img/electrical2.PNG" alt="Panel Manufacturing" data-title="Electrical Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="manufacturing">
+                    <span class="gallery-category">Manufacturing</span>
+                    <img src="img/electrical3.PNG" alt="Panel Manufacturing" data-title="Electrical Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="manufacturing">
+                    <span class="gallery-category">Manufacturing</span>
+                    <img src="img/electrical4.PNG" alt="Panel Manufacturing" data-title="Electrical Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="manufacturing">
+                    <span class="gallery-category">Manufacturing</span>
+                    <img src="img/electrical5.PNG" alt="Panel Manufacturing" data-title="Electrical Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">×</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+            <img src="" alt="" id="lightboxImg">
+            <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Navrang Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery Items and Dropdown
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const gallerySelect = document.getElementById('gallerySelect');
+
+        // Gallery Filtering via Dropdown
+        gallerySelect.addEventListener('change', function() {
+            const filter = this.value;
+
+            galleryItems.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });

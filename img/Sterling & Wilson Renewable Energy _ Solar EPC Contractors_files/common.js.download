@@ -1,0 +1,133 @@
+/* 
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+function playCounter()
+{
+    $('.count').each(function () {
+        $(this).prop('Counter', 0).animate({
+            Counter: $(this).text()
+        }, {
+            duration: 2000,
+            easing: 'swing',
+            step: function (now) {
+                $(this).text(Math.ceil(now));
+            }
+        });
+    });
+}
+
+$(document).ready(function () {
+
+$('.glance-in').mouseover(function(){
+		$("svg g .st0", this).addClass('path');
+		$("svg g .st1", this).addClass('path');
+		$("svg g .st3", this).addClass('path');
+	
+	});
+	$('.glance-in').mouseout(function(){
+		$("svg g .st0", this).removeClass('path');
+		$("svg g .st1", this).removeClass('path');
+		$("svg g .st3", this).removeClass('path');
+	
+	});
+
+		
+    $(window).scroll(function() {	
+	if($(this).scrollTop() > 100) {
+		$('#backtotop').fadeIn();
+		$(".top-scroll").show();
+	} else {
+		$('#backtotop').fadeOut();
+	}
+        
+        $(".col-md-4.conttsldr:nth-last-child(3)").addClass("scrollbar5");
+        $(".scrollbar5").css({"min-height":"145px","left":"-12px"});
+        
+        $(".col-md-4.conttsldr:nth-child(2)").addClass("scrollbar5");
+        $(".scrollbar5").css({"min-height":"145px","left":"-12px"});
+        
+        
+        $("#ofcc_22 .flex-div").addClass("scrollbar6");
+        $(".scrollbar6").css({});
+        $("#ofcc_6 .flex-div").addClass("scrollbar6");
+        $(".scrollbar6").css({});
+        $("#ofcc_9 .flex-div").addClass("scrollbar6");
+        $(".scrollbar6").css({});
+        
+});
+
+$('#backtotop').bind('click', function(e) {
+	e.preventDefault();
+	$('body,html').animate({scrollTop:0},800);
+});	
+
+});
+
+
+function ChgClass($job,$obj,$clsname)
+{
+
+    if ($job==="add")
+    {   
+        $($obj).addClass($clsname);
+    } else
+    {
+        $($obj).removeClass($clsname);
+    }
+}
+function openTab($view, $src)
+{
+ 
+     $.ajax('readhtm.php?job=do&fnm=' + $src + "&tm=",
+            {
+                dataType: 'html', // type of response data
+                success: function (data, status, xhr) {   // success callback function
+                    $('#' + $view).html(data);
+                },
+                error: function (jqXhr, textStatus, errorMessage) { // error callback 
+                    $('#' + $view).html("Error:" + errorMessage);
+                }
+            });
+}
+
+
+function Jump2()
+{
+    $('html, body').animate({
+        scrollTop: $("#pg_2").offset().top}, 'slow', 'swing', function () {});
+}
+
+
+function changeGrpPopData($ObjId) {
+ 
+    $objList=$projList;
+        $("#InfoAddrmain").html("");
+        $.each($objList.data, function (index, value) {
+         $CurId=value['id'];
+         $CurName=value['name'];
+         $CurData=value['data'];
+         $CurHeader=value['showhead'];
+         //console.log($CurData);
+         console.log("Check:"+$ObjId+" = "+$CurId);
+         if ($CurId+'.'===$ObjId+'.')
+            {
+                console.log("Macched");
+                $MyStr="<div>";
+                
+                $("#Info_headngmain").html($CurHeader);
+                $.each($CurData, function (index, kvalue) {
+                    Str1=kvalue.split('~')[0];
+                    Str2=kvalue.split('~')[1];
+                    $MyStr=$MyStr+"<div class='ppup_hedng'><strong>"+Str1+"</strong></div><div class='ppup_cnt'><p>"+Str2+"</p></div><div class='clr'></div>";
+                });
+                $MyStr=$MyStr+"</div>";
+                $("#InfoAddrmain").html($MyStr);
+                $("#InfoBoxBgmain").show();
+            }
+        });
+
+    };
+

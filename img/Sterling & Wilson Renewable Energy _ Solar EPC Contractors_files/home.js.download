@@ -1,0 +1,259 @@
+        function expand() {
+            $(".serch_bar").toggleClass("close");
+            $(".inputbx").toggleClass("square");
+            if ($('.serch_bar').hasClass('close')) {
+                $('.inputbx').focus();
+            } else {
+                $('.inputbx').blur();
+            }
+        }
+        $('button').on('click', expand);
+        
+        
+        ////////////////////////////////////////
+        $TopPage = 0;
+        $newpos = 0;
+        $CurrentSlide = -1;
+        var lastAnimation = 0;
+        var animationTime = 1500; // in ms
+        var quietPeriod = 100; // in ms, time after animation to ignore mousescroll
+        $ScrHigt = $(window).height();
+        $(function () {
+            $('.mysection').css({'height': '100vh'});
+            // Now bind the event to the desired element
+
+
+            //$(window).resize(function(){ // On resize
+            //	$('.mysection').css({'height':(($(window).height()))+'px'});
+            //});
+        });
+        function hidePop($ObjId)
+        {
+            //alert("1a");
+            $("#"+$ObjId).hide();
+            $("#InfoInBox").removeClass("show").addClass("hide");
+            $("#InfoBox").removeClass("show").addClass("hide");
+        }
+		function showDefaultPop(p){
+			$(".map_box").toggle();
+			$('#'+p).find('.highlight').addClass("highlight-more").removeClass("highlight");
+			$('#'+p).find('.highlight2').addClass("highlight-more2").removeClass("highlight2");
+            $("#InfoInBox").removeClass("hide").addClass("show");			
+			changePopData(p);
+			
+		}
+        function showPop($ObjId)
+        {
+
+			var p = $("#"+$ObjId+" svg a.project_ofc_locaton g").attr("id");
+			hideTable();
+			//alert($ObjId);
+
+            $("#"+$ObjId).show();
+            $("#InfoInBox").removeClass("hide").addClass("show");
+            //$("#InfoAddr").html("");
+             $("#Info_headng").html("");
+			showDefaultPop(p);
+            $.ajax({
+                type: "post",
+                url: "includes/myajax.php",
+                data:{"id":$ObjId,"action":"loadmap"},
+                dataType:'html',
+                success: function(data){
+                    $("#ld-mp").html(data);
+                }
+            });
+        }
+        $(document).ready(function () {	 		
+            $(".project_ofc_locaton").mouseenter(function () {
+				$PathId=$(this).children("g").attr("id");
+                ///console.log($PathId);				
+                $(".map_box").toggle();
+                $("#InfoInBox").removeClass("hide").addClass("show");
+				$('#'+$PathId).find('.highlight').addClass("highlight-more").removeClass("highlight");
+				$('#'+$PathId).find('.highlight2').addClass("highlight-more2").removeClass("highlight2");
+                console.log($PathId);
+                hideTable();
+                changePopData($PathId);
+            });
+			
+		$(".project_ofc_locaton").mouseleave(function () {
+			$PathId=$(this).children("g").attr("id");
+			$('#'+$PathId).find('.highlight-more').removeClass("highlight-more").addClass("highlight");
+			$('#'+$PathId).find('.highlight-more2').removeClass("highlight-more2").addClass("highlight2");
+		});	
+			
+			
+            //$("html, body").animate({scrollTop: 0}, 200, 'linear', function () { });
+            ///------//
+//            $(window).mousewheel(function (e, delta) {
+//                var timeNow = new Date().getTime();
+//                var scrollPosition = $(window).height() + $(window).scrollTop();
+//                $Winddir = (delta > 0 ? "UP" : "DOWN");
+//                $CurScroll = $(window).scrollTop();
+//                $LastSlide = $(".mysection").children().length;
+//                $ScrHigt2 = $(window).height();
+//                $TotalHt=$LastSlide * $ScrHigt2;
+//                //$CurrentSlide=Math.floor($CurScroll/$ScrHigt);
+//                //Cancel scroll if currently animating or within quiet period
+//                if (lastAnimation > 0) {
+//                    //event.preventDefault();
+//                    return;
+//                }
+//                lastAnimation = 1;
+//                if ($Winddir === "UP")
+//                {
+//                    $CurrentSlide = $CurrentSlide - 1;
+//                    if ($CurrentSlide < 0) {
+//                        $CurrentSlide = 0;
+//                    }
+//                    $newpos = $CurrentSlide * $ScrHigt;
+//                    $("#pgFoot").removeClass('hmefotr');
+//                } else
+//                {
+//                    $CurrentSlide = $CurrentSlide + 1;
+//                    if ($CurrentSlide >= $LastSlide) {
+//                        $CurrentSlide = $LastSlide - 1;
+//                    }
+//                    $newpos = $CurrentSlide * $ScrHigt;
+//                }
+//                $newpos2 = $(".mysection:eq(" + $CurrentSlide + ")").offset();
+//                if ($CurrentSlide == ($LastSlide-1)) {
+//                    if (scrollPosition>($TotalHt-100))
+//                    {
+//                        $("#pgFoot").addClass('hmefotr');
+//                    }
+//                }
+//                $("html, body").animate({scrollTop: $newpos2.top}, animationTime, 'linear', function () {
+//                    lastAnimation = 0;
+//                });
+//            });
+            ///-----///
+
+
+        $description = $(".description");
+        $('.enabled').hover(function () {
+            $(this).attr("class", "enabled heyo");
+            $description.addClass('active');
+            $description.html($(this).attr('caption'));
+        }, function () {
+            $description.removeClass('active');
+        });
+		
+        $(document).on('mousemove', function (e) {
+            $description.css({
+                left: e.pageX,
+                top: e.pageY - 70
+            });
+        });
+        });
+   ////-------///
+   $(window).on("scroll", function() {
+       if($('#pg_presence').length) {
+	var scrollHeight = $(document).height();
+	var scrollPosition = $(window).height() + $(window).scrollTop();
+        $ScrHigt2 = $(window).height();
+        $LastSlide2 = $(".mysection").children().length;
+        $CurrentSlide2=Math.ceil($(window).scrollTop()/$ScrHigt2);
+        $TotalHt=$LastSlide2*$ScrHigt2;
+        if ($CurrentSlide2 < $LastSlide2) {
+            
+            if (scrollPosition<($TotalHt-100))
+            {
+                $("#pgFoot").removeClass('hmefotr');
+            }
+        }else
+        {
+            if (scrollPosition>($TotalHt-100))
+            {
+                $("#pgFoot").addClass('hmefotr');
+            }
+        }
+    }
+    }); 
+    ////-------///
+
+//////////////////////////////////////////////
+
+    function getItem($myObj)
+    {
+        
+    }
+    
+    function changePopData($ObjId) {
+        $("#InfoBox").removeClass("hide").addClass("show");
+        $newColor="map_box_ppupBlue";
+        $tabColor="pro-blue";
+        $divClass="pro-data-tbl";
+        $objList=$projList;
+        //$("#InfoBoxBg").hide();
+        //$("#InfoAddr").html("");
+        $("#head1").addClass("")
+        $("#Info_headng").html("");
+        $cClass=$("#"+$ObjId).hasClass("st_ornge"); //
+        if ($cClass) {$newColor="map_box_ppup";$objList=$officeList;$tabColor="ofc-orange";}
+        $("#InfoBoxBg").removeClass("map_box_ppup").removeClass("map_box_ppupBlue").addClass($newColor);
+        //console.log($tabColor);
+        $("#Tab_Div").removeClass("ofc-orange").removeClass("pro-blue").addClass($tabColor);
+        $("#InfoAddr-div").removeClass("pro-data-tbl").removeClass("pro-data-tbl2").addClass($divClass);
+        $.each($objList.data, function (index, value) {
+         $CurId=value['id'];
+         $CurName=value['name'];
+         $CurData=value['data'];
+         $CurHeader=value['showhead'];
+         //console.log($CurData);
+         //console.log("Check:"+$ObjId+" = "+$CurId);
+         if ($CurId+'.'===$ObjId+'.')
+            {
+                //$MyStr="<div>";
+                //console.log($ObjId+" IN "+$CurId);
+                $("#Info_headng").html($CurHeader);
+                ColNo=0;
+                // $(".showcol").addClass('hidecol').removeClass("showcol");
+                //$("#col"+ColNo).html(Str2); 
+                hideTable();
+                $.each($CurData, function (index, kvalue) {
+                    ColNo=ColNo+1;
+                    Str1=kvalue.split('~')[0];
+                    Str2=kvalue.split('~')[1];
+                    $("#head"+ColNo).html(Str1);
+                    $("#col"+ColNo).html(Str2);
+                    $("table .col-"+ColNo).toggle();
+                    
+                    // $("#head"+ColNo).addClass('showcol').removeClass('hidecol');
+                    // $("#col"+ColNo).addClass('showcol').removeClass('hidecol');
+                    //console.log(ColNo);
+                   
+                    //$MyStr=$MyStr+"<div class='ppup_hedng'><strong>"+Str1+"</strong></div><div class='ppup_cnt'><p>"+Str2+"</p></div><div class='clr'></div>";
+                });
+                if (ColNo==1) 
+                {
+                    $("#InfoAddr-div").removeClass("pro-data-tbl").addClass("pro-data-tbl2");
+                }
+                //$MyStr=$MyStr+"</div>";
+                //$("#InfoAddr").html($MyStr);
+                $("#InfoBoxBg").show();
+            }
+        });
+        
+//        $("#sec_Icon").attr("src", $miniList.data[$myqueno]['iconname']);
+//        $("#sec_Icon").attr("alt", $miniList.data[$myqueno]['alt']);
+//        $("#sec_Name").html($miniList.data[$myqueno]['loanname']);
+//        $("#sec_Content").text($miniList.data[$myqueno]['content']);
+//        $("#sec_ApplyLink").text($miniList.data[$myqueno]['apply-button']);
+//        $("#sec_ExploreLink").text($miniList.data[$myqueno]['explore-button']);
+//		$("#sec_ApplyLink").attr("href", $miniList.data[$myqueno]['applyhref']);
+//        $("#sec_ExploreLink").attr("href", $miniList.data[$myqueno]['explorehref']);
+    };
+
+
+ function hideTable()
+ {
+    var numbers = [1, 2, 3 ];
+    $.each(numbers , function (index, value){
+        // $("#head"+value).html("").addClass('hidecol').removeClass("showcol");
+        // $("#col"+value).html("").addClass('hidecol').removeClass("showcol");
+        $("table .col-"+value).hide();
+    });
+ }
+

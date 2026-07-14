@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - Navrang Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>NAVRANG ENTERPRISES</h2>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="contact.html" class="btn-contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header projects-header">
+        <div class="container" data-aos="fade-up">
+            <h1>Our Projects</h1>
+            <p>Showcasing our expertise across solar, telecom, and infrastructure sectors</p>
+        </div>
+    </section>
+
+    <!-- Project Categories -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="solar">Solar Power</button>
+                <button class="filter-btn" data-filter="telecom">Telecom & IT</button>
+                <button class="filter-btn" data-filter="civil">Civil & Electrical</button>
+            </div>
+
+            <div class="projects-gallery">
+                <!-- Solar Projects -->
+                <div class="project-item" data-category="solar">
+                    <div class="project-card-large" data-aos="fade-up">
+                        <div class="project-image-large ground-solar-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Solar Power</span>
+                            <h3>Ground Base Solar Power Plant</h3>
+                            <p>Large-scale ground-mounted solar power installation with complete civil foundation, structure work, and electrical systems including AC/DC panels, transformers, and SCADA integration.</p>
+                            <ul class="project-specs">
+                                <li><strong>Scope:</strong> Complete EPC Project</li>
+                                <li><strong>Services:</strong> Civil, Fabrication, Electrical, Testing</li>
+                                <li><strong>Features:</strong> SCADA System, Grid Integration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="solar">
+                    <div class="project-card-large" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-image-large rooftop-solar-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Solar Power</span>
+                            <h3>Rooftop Solar Installation</h3>
+                            <p>Commercial rooftop solar panel installation with advanced mounting structures, inverter systems, and complete electrical integration.</p>
+                            <ul class="project-specs">
+                                <li><strong>Type:</strong> Commercial Rooftop</li>
+                                <li><strong>Services:</strong> Structure, Installation, Commissioning</li>
+                                <li><strong>Systems:</strong> Inverter, Battery Backup, Monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="solar">
+                    <div class="project-card-large" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-image-large carport-solar-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Solar Power</span>
+                            <h3>Car Port Solar Project</h3>
+                            <p>Innovative solar carport structure providing shade for vehicles while generating clean energy with integrated charging capabilities.</p>
+                            <ul class="project-specs">
+                                <li><strong>Type:</strong> Solar Carport Structure</li>
+                                <li><strong>Features:</strong> EV Charging Ready</li>
+                                <li><strong>Benefits:</strong> Dual Purpose Infrastructure</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telecom Projects -->
+                <div class="project-item" data-category="telecom">
+                    <div class="project-card-large" data-aos="fade-up">
+                        <div class="project-image-large datacenter-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Telecom & IT</span>
+                            <h3>Data Center Infrastructure</h3>
+                            <p>Complete data center setup including networking, power systems, cooling, security, and BMS integration for major telecom operators.</p>
+                            <ul class="project-specs">
+                                <li><strong>Client:</strong> Major Telecom Operators</li>
+                                <li><strong>Scope:</strong> Complete Infrastructure Setup</li>
+                                <li><strong>Systems:</strong> Power, Cooling, Security, BMS</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="telecom">
+                    <div class="project-card-large" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-image-large telecom-tower-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Telecom & IT</span>
+                            <h3>Telecom Tower Installation</h3>
+                            <p>Telecom tower erection with pre-fabricated shelters, antenna installation, power systems, and complete RF routing.</p>
+                            <ul class="project-specs">
+                                <li><strong>Services:</strong> Tower Erection, Shelter, BTS</li>
+                                <li><strong>Clients:</strong> Tata, HFCL, Viom</li>
+                                <li><strong>Coverage:</strong> PAN India Projects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Civil & Electrical Projects -->
+                <div class="project-item" data-category="civil">
+                    <div class="project-card-large" data-aos="fade-up">
+                        <div class="project-image-large transformer-project-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Electrical</span>
+                            <h3>Transformer & Switchgear Installation</h3>
+                            <p>Complete transformer room construction and switchgear installation with HT/LT panels, power distribution, and grid connection.</p>
+                            <ul class="project-specs">
+                                <li><strong>Scope:</strong> Civil Construction + Electrical</li>
+                                <li><strong>Systems:</strong> HT/LT Panels, Power Distribution</li>
+                                <li><strong>Certifications:</strong> PWD Approved Contractor</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="civil">
+                    <div class="project-card-large" data-aos="fade-up" data-aos-delay="100">
+                        <div class="project-image-large dg-installation-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Electrical</span>
+                            <h3>Diesel Generator Installation</h3>
+                            <p>Industrial DG set installation with acoustic enclosures, fuel systems, exhaust systems, and AMF panel integration.</p>
+                            <ul class="project-specs">
+                                <li><strong>Type:</strong> Industrial Power Backup</li>
+                                <li><strong>Features:</strong> AMF Panel, Acoustic Enclosure</li>
+                                <li><strong>Capacity:</strong> Various KVA Ratings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item" data-category="civil">
+                    <div class="project-card-large" data-aos="fade-up" data-aos-delay="200">
+                        <div class="project-image-large panel-manufacturing-bg"></div>
+                        <div class="project-details">
+                            <span class="project-category">Manufacturing</span>
+                            <h3>Electrical Panel Manufacturing</h3>
+                            <p>In-house manufacturing of ACDB, DCDB, and control panels with precision engineering and quality materials.</p>
+                            <ul class="project-specs">
+                                <li><strong>Products:</strong> ACDB, DCDB, Control Panels</li>
+                                <li><strong>Facility:</strong> Vasai Manufacturing Plant</li>
+                                <li><strong>Standards:</strong> IS/IEC Compliant</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Project Gallery</span>
+                <h2 class="section-title">Our Work in Pictures</h2>
+                <p>Explore our completed projects across various sectors</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in">
+                    <img src="img/ground_solar.jpg" alt="Ground Solar Project">
+                    <div class="gallery-overlay">
+                        <h4>Ground Base Solar</h4>
+                        <p>Large-scale installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="50">
+                    <img src="img/roof_solar.jpg" alt="Rooftop Solar">
+                    <div class="gallery-overlay">
+                        <h4>Rooftop Solar</h4>
+                        <p>Commercial installation</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="img/carport.jpg" alt="Carport Solar">
+                    <div class="gallery-overlay">
+                        <h4>Carport Solar</h4>
+                        <p>Dual purpose structure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="150">
+                    <img src="img/super_structure.jpg" alt="Super Structure">
+                    <div class="gallery-overlay">
+                        <h4>Super Structure Solar</h4>
+                        <p>Advanced mounting</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="img/datacenter.jpg" alt="Data Center">
+                    <div class="gallery-overlay">
+                        <h4>Data Center</h4>
+                        <p>Complete infrastructure</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="250">
+                    <img src="img/dg_set.jpg" alt="DG Installation">
+                    <div class="gallery-overlay">
+                        <h4>DG Installation</h4>
+                        <p>Power backup system</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="img/panel_manufacturing.jpg" alt="Panel Manufacturing">
+                    <div class="gallery-overlay">
+                        <h4>Panel Manufacturing</h4>
+                        <p>ACDB/DCDB production</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="350">
+                    <img src="img/transformer.jpg" alt="Transformer">
+                    <div class="gallery-overlay">
+                        <h4>Transformer Setup</h4>
+                        <p>Power distribution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <!-- <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Have a Project in Mind?</h2>
+                <p>Let's discuss how we can bring your infrastructure vision to life</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn-primary">Start a Project</a>
+                    <a href="services.html" class="btn-secondary-white">Our Services</a>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Other Projects & Clients -->
+<section class="other-projects-section">
+    <div class="container">
+        <h2 class="other-title">Other Projects & Clients</h2>
+
+        <div class="other-projects-grid">
+
+            <!-- LEFT : CLIENT LOGOS -->
+            <div class="client-logos">
+                <img src="img/godrej.png" alt="Godrej & Boyce">
+                <img src="img/midday.png" alt="Mid Day">
+                <img src="img/timesooh.png" alt="Times OOH">
+                <img src="img/reliance.png" alt="Reliance">
+                <img src="img/schneider.png" alt="Schneider Electric">
+            </div>
+
+            <!-- RIGHT : PROJECT LIST -->
+            <div class="other-projects-content">
+                <ul>
+                    <li>
+                        Building Security Systems – CCTV, Fire Alarm, Bollards, Boom Barriers, 
+                        Access Control, Steel & Fire Doors, Video Door Systems
+                    </li>
+                    <li>
+                        Construction & Installation of FM Radio Station at Mumbai
+                    </li>
+                    <li>
+                        Installation & Erection of SS New BEST Bus Shelters 
+                        in Mumbai & Suburban Areas
+                    </li>
+                    <li>
+                        Construction & Maintenance of Transformer 
+                        and Switchgear Rooms
+                    </li>
+                    <li>
+                        Electrical Work with CCTV Camera Security System, 
+                        Access System, Smoke Detection System, Fire Alarm System 
+                        & Networking System
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-overlay"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>NAVRANG ENTERPRISES</h3>
+                    <p>Leading provider of Solar Power, Telecom & IT Infrastructure solutions across India.</p>
+                    <div class="footer-registrations">
+                        <p><strong>GST:</strong> 27AADPA1686R1ZB</p>
+                        <p><strong>PAN:</strong> AADPA1686R</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#solar">Solar Power</a></li>
+                        <li><a href="services.html#telecom">Telecom & IT</a></li>
+                        <li><a href="services.html#civil">Civil & Structural</a></li>
+                        <li><a href="services.html#interior">Interior Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Shop No.145, 2nd Lane</li>
+                        <li>Survey No.308, SK Mandal</li>
+                        <li>LBS Marg, Kurla (W)</li>
+                        <li>Mumbai - 400070</li>
+                        <li><a href="tel:02226509916">022-2650 9916</a></li>
+                        <li><a href="tel:+919619384228">+91 96193 84228</a></li>
+                        <li><a href="mailto:info@navrangenterprises.net">info@navrangenterprises.net</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Navrang Enterprises. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1200,
+            once: true
+        });
+    </script>
+</body>
+</html>
